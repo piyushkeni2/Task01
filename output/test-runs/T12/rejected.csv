@@ -1,0 +1,2 @@
+source_line,sample_id,timestamp,sensor,value,threshold,status,error_codes,reasons
+3,SAMPLE-9802,2026-02-01T01:00:00Z,voltage,abc,60,open,E_NOT_NUMERIC,value: 'abc' is not a finite number

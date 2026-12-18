@@ -1,0 +1,79 @@
+Virtual Sensor Monitor - validation log (synthetic data)
+============================================================
+Original input SHA-256 (before): 6f5d8d56d99f12ff550b38f4541d94d1ff35ab2aa442d00bc5d5c5357cc0eaea
+Profile: 24 records; sensors={'voltage': 8, 'current': 7, 'temperature': 9}; status={'open': 6, 'pending': 11, 'closed': 7}
+  voltage     n= 8  value 19..87  threshold 48..60  unit=V
+  current     n= 7  value 9..72  threshold 40..57  unit=mA
+  temperature n= 9  value 6..92  threshold 40..59  unit=degC
+  exceeds_threshold=true: 13 of 24
+  timestamps 2026-01-01T08:00:00Z .. 2026-01-02T07:00:00Z; strictly increasing=True
+
+Working output written to output/working-output/{accepted,rejected}.csv
+
+T01 [Normal] Supplied practice file (24 synthetic records)
+    expected: file_status=OK; accepted=24; rejected=0; codes=-
+    observed: file_status=OK; accepted=24; rejected=0; codes=-
+    result:   PASS
+T02 [Normal] Boundary values: value==threshold is NOT an exceedance; range limits 0 and 100 accepted
+    expected: file_status=OK; accepted=3; rejected=0; codes=-; exceeds_threshold=['false', 'true', 'false']
+    observed: file_status=OK; accepted=3; rejected=0; codes=-; exceeds_threshold=['false', 'true', 'false']
+    result:   PASS
+T03 [Empty/missing] Header only, zero data rows
+    expected: file_status=REJECTED; accepted=0; rejected=0; codes=E_EMPTY_INPUT
+    observed: file_status=REJECTED; accepted=0; rejected=0; codes=E_EMPTY_INPUT
+    result:   PASS
+T04 [Empty/missing] Completely empty (0-byte) file
+    expected: file_status=REJECTED; accepted=0; rejected=0; codes=E_EMPTY_INPUT
+    observed: file_status=REJECTED; accepted=0; rejected=0; codes=E_EMPTY_INPUT
+    result:   PASS
+T05 [Empty/missing] One record has a blank `value`; it must be rejected, not filled in; other rows unaffected
+    expected: file_status=PARTIAL; accepted=2; rejected=1; codes=E_MISSING_VALUE
+    observed: file_status=PARTIAL; accepted=2; rejected=1; codes=E_MISSING_VALUE
+    rejected line 3: E_MISSING_VALUE (value: required field is empty or absent (not imputed))
+    result:   PASS
+T06 [Empty/missing] Header lacks the `threshold` column
+    expected: file_status=REJECTED; accepted=0; rejected=0; codes=E_BAD_HEADER
+    observed: file_status=REJECTED; accepted=0; rejected=0; codes=E_BAD_HEADER
+    result:   PASS
+T07 [Constraint violation] temperature = 500 degC (allowed -40..125)
+    expected: file_status=PARTIAL; accepted=1; rejected=1; codes=E_RANGE_VALUE
+    observed: file_status=PARTIAL; accepted=1; rejected=1; codes=E_RANGE_VALUE
+    rejected line 3: E_RANGE_VALUE (value: 500 outside allowed -40..125 degC)
+    result:   PASS
+T08 [Constraint violation] Unknown sensor 'pressure'
+    expected: file_status=PARTIAL; accepted=1; rejected=1; codes=E_UNKNOWN_SENSOR
+    observed: file_status=PARTIAL; accepted=1; rejected=1; codes=E_UNKNOWN_SENSOR
+    rejected line 3: E_UNKNOWN_SENSOR (sensor: 'pressure' not in ['current', 'temperature', 'voltage'])
+    result:   PASS
+T09 [Constraint violation] Status 'done' not in open/pending/closed
+    expected: file_status=PARTIAL; accepted=1; rejected=1; codes=E_BAD_STATUS
+    observed: file_status=PARTIAL; accepted=1; rejected=1; codes=E_BAD_STATUS
+    rejected line 3: E_BAD_STATUS (status: 'done' not in ['closed', 'open', 'pending'])
+    result:   PASS
+T10 [Constraint violation] Duplicate sample_id
+    expected: file_status=PARTIAL; accepted=1; rejected=1; codes=E_DUPLICATE_ID
+    observed: file_status=PARTIAL; accepted=1; rejected=1; codes=E_DUPLICATE_ID
+    rejected line 3: E_DUPLICATE_ID (sample_id: sample_id already accepted earlier in this file)
+    result:   PASS
+T11 [Constraint violation] Timestamp not ISO 8601 UTC ('2026-01-01 08:00:00')
+    expected: file_status=PARTIAL; accepted=1; rejected=1; codes=E_BAD_TIMESTAMP
+    observed: file_status=PARTIAL; accepted=1; rejected=1; codes=E_BAD_TIMESTAMP
+    rejected line 3: E_BAD_TIMESTAMP (timestamp: expected ISO 8601 UTC, YYYY-MM-DDTHH:MM:SSZ)
+    result:   PASS
+T12 [Constraint violation] Non-numeric value 'abc'
+    expected: file_status=PARTIAL; accepted=1; rejected=1; codes=E_NOT_NUMERIC
+    observed: file_status=PARTIAL; accepted=1; rejected=1; codes=E_NOT_NUMERIC
+    rejected line 3: E_NOT_NUMERIC (value: 'abc' is not a finite number)
+    result:   PASS
+
+T13 [Consistency] expected: mock-input.json has 24 records identical to practice-data.csv (field by field, values compared as text)
+    observed: records json=24 csv=24; identical=True
+    result:   PASS
+T14 [Integrity] expected: Original six fields pass through byte-for-byte as text (IDs not altered, no values replaced); only unit and exceeds_threshold are added
+    observed: rows compared=24; identical_original_fields=True
+    result:   PASS
+T15 [Integrity] expected: SHA-256 of input/practice-data.csv identical before and after processing
+    observed: before=6f5d8d56d99f12ff...; after=6f5d8d56d99f12ff...; equal=True
+    result:   PASS
+
+SUMMARY: 15/15 validation cases passed.

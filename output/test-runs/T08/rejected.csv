@@ -1,0 +1,2 @@
+source_line,sample_id,timestamp,sensor,value,threshold,status,error_codes,reasons
+3,SAMPLE-9402,2026-02-01T01:00:00Z,pressure,40,60,open,E_UNKNOWN_SENSOR,"sensor: 'pressure' not in ['current', 'temperature', 'voltage']"

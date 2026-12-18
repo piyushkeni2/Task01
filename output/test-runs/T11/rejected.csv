@@ -1,0 +1,2 @@
+source_line,sample_id,timestamp,sensor,value,threshold,status,error_codes,reasons
+3,SAMPLE-9702,2026-02-01 08:00:00,voltage,40,60,open,E_BAD_TIMESTAMP,"timestamp: expected ISO 8601 UTC, YYYY-MM-DDTHH:MM:SSZ"

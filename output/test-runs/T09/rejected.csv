@@ -1,0 +1,2 @@
+source_line,sample_id,timestamp,sensor,value,threshold,status,error_codes,reasons
+3,SAMPLE-9502,2026-02-01T01:00:00Z,voltage,40,60,done,E_BAD_STATUS,"status: 'done' not in ['closed', 'open', 'pending']"

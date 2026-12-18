@@ -1,0 +1,2 @@
+source_line,sample_id,timestamp,sensor,value,threshold,status,error_codes,reasons
+3,SAMPLE-9601,2026-02-01T01:00:00Z,current,20,60,open,E_DUPLICATE_ID,sample_id: sample_id already accepted earlier in this file

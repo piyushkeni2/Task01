@@ -1,0 +1,2 @@
+source_line,sample_id,timestamp,sensor,value,threshold,status,error_codes,reasons
+3,SAMPLE-9102,2026-02-01T01:00:00Z,current,,57,open,E_MISSING_VALUE,value: required field is empty or absent (not imputed)
